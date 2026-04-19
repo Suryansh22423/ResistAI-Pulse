@@ -1,0 +1,132 @@
+@import "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 215 25% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 15%;
+    --primary: 174 60% 30%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 30% 94%;
+    --secondary-foreground: 215 25% 20%;
+    --muted: 210 20% 96%;
+    --muted-foreground: 215 15% 50%;
+    --accent: 174 50% 92%;
+    --accent-foreground: 174 60% 25%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 20% 90%;
+    --input: 214 20% 90%;
+    --ring: 174 60% 30%;
+    --radius: 0.625rem;
+    --sidebar-background: 210 25% 97%;
+    --sidebar-foreground: 215 20% 30%;
+    --sidebar-primary: 174 60% 30%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 174 50% 94%;
+    --sidebar-accent-foreground: 174 60% 25%;
+    --sidebar-border: 214 20% 90%;
+    --sidebar-ring: 174 60% 30%;
+
+    --navy: 215 40% 12%;
+    --navy-foreground: 0 0% 100%;
+    --teal: 174 60% 30%;
+    --teal-light: 174 50% 92%;
+    --success: 142 60% 40%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --info: 210 80% 55%;
+    --info-foreground: 0 0% 100%;
+  }
+
+  .dark {
+    --background: 215 40% 8%;
+    --foreground: 210 20% 92%;
+    --card: 215 35% 12%;
+    --card-foreground: 210 20% 92%;
+    --popover: 215 35% 12%;
+    --popover-foreground: 210 20% 92%;
+    --primary: 174 55% 42%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 215 30% 18%;
+    --secondary-foreground: 210 20% 88%;
+    --muted: 215 25% 16%;
+    --muted-foreground: 215 15% 55%;
+    --accent: 174 40% 18%;
+    --accent-foreground: 174 50% 70%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 215 25% 20%;
+    --input: 215 25% 20%;
+    --ring: 174 55% 42%;
+    --sidebar-background: 215 35% 10%;
+    --sidebar-foreground: 210 20% 85%;
+    --sidebar-primary: 174 55% 42%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 174 40% 15%;
+    --sidebar-accent-foreground: 174 50% 70%;
+    --sidebar-border: 215 25% 20%;
+    --sidebar-ring: 174 55% 42%;
+
+    --navy: 215 40% 8%;
+    --navy-foreground: 210 20% 92%;
+    --teal: 174 55% 42%;
+    --teal-light: 174 40% 18%;
+    --success: 142 55% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 85% 55%;
+    --warning-foreground: 0 0% 100%;
+    --info: 210 75% 58%;
+    --info-foreground: 0 0% 100%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-sm border border-border/50 rounded-lg shadow-sm;
+  }
+  .stat-card {
+    @apply bg-card border border-border rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow;
+  }
+  .nav-link {
+    @apply px-3 py-2 text-sm font-medium rounded-lg transition-colors text-muted-foreground hover:text-foreground hover:bg-accent;
+  }
+  .nav-link-active {
+    @apply px-3 py-2 text-sm font-medium rounded-lg bg-primary text-primary-foreground;
+  }
+  .badge-success {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[hsl(var(--success))] text-[hsl(var(--success-foreground))];
+  }
+  .badge-warning {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[hsl(var(--warning))] text-[hsl(var(--warning-foreground))];
+  }
+  .badge-danger {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-destructive text-destructive-foreground;
+  }
+  .badge-info {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[hsl(var(--info))] text-[hsl(var(--info-foreground))];
+  }
+}
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}

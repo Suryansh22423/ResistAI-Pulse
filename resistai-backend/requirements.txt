@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+pymysql
+alembic
+pydantic
+pydantic-settings
+python-multipart
+pandas
+scikit-learn
+xgboost
+joblib
+reportlab
+python-dotenv
+cryptography
+pytest
